@@ -9,7 +9,7 @@ def ingresar_calificaciones():
                 break
             print("Error: Debe ingresar al menos una asignatura.")
         while True:
-            entrada = input(f"Ingrese la nota para '{asignatura}' [0 - 10]: ").strip()
+            entrada = input(f"Ingrese la nota para: '{asignatura}' [0 - 10]: ").strip()
             try:
                 nota = float(entrada)
                 if 0.0 <= nota <= 10.0:
@@ -17,7 +17,7 @@ def ingresar_calificaciones():
                 else:
                     print("Error: Nota fuera de rango [0 - 10].")
             except ValueError:
-                print("Error: Nota debe ser número.")
+                print("Error: Nota debe ser un número.")
         asignaturas.append(asignatura)
         notas.append(nota)
         while True:
@@ -88,4 +88,6 @@ def main():
         print(f"  - Peor calificación:  {asignaturas[i_min]} ({notas[i_min]:.2f})")
     print("\n" + "=" * 45)
     print("Listo.")
-main()
+
+if __name__ == "__main__":
+    main()
